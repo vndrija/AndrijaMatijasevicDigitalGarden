@@ -2,28 +2,26 @@
 import { projectData } from "../data/projectData.astro";
 ---
 
-<div class="flex flex-col gap-4">
+<ul class="list-disc pl-6 space-y-3 text-xl">
   {
     projectData.map((project) => (
-      <div class="text-xl">
-        <div class="lg:flex flex-row items-center gap-2">
-          <div>
-            <a class="underline decoration-1 decoration-black hover:decoration-2 font-bold" href={project.url}>
-              <p>{project.title}</p>
-            </a>
-          </div>
-          <div>
-            <p class="text-lg">{project.technologies}</p>
-          </div>
-        </div>
-        <p class="text-lg">
-          {project.description
-            .split("**")
-            .map((part, i) =>
-              i % 2 === 1 ? <span class="font-semibold">{part}</span> : part
-            )}
-        </p>
-      </div>
+      <li>
+        <a
+          class="underline decoration-1 decoration-black hover:decoration-2 font-semibold"
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {project.title}
+        </a>{" "}
+        {project.technologies}
+        <br />
+        {project.description
+          .split("**")
+          .map((part, i) =>
+            i % 2 === 1 ? <span class="font-medium">{part}</span> : part
+          )}
+      </li>
     ))
   }
-</div>
+</ul>

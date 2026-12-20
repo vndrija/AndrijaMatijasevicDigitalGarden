@@ -2,35 +2,54 @@
 import Layout from "../layouts/Layout.astro";
 import "../styles/global.css";
 import ProjectsContent from "../components/ProjectsContent.astro";
+
+const link =
+  "underline decoration-1 decoration-black hover:decoration-2 text-black";
 ---
 
 <Layout>
-  <h2 class="text-3xl font-bold">Coding page</h2>
-  <p
-    class="underline decoration-1 decoration-black hover:decoration-2 text-black mt-2 mb-10"
+  <!-- same columns as the home page, so the text sits in the same place -->
+  <div
+    class="lg:grid lg:grid-cols-[minmax(18rem,1fr)_auto_minmax(0,1fr)] lg:gap-8"
   >
-    <a href="/">(&lt; back to home)</a>
-  </p>
-  <p class="text-xl">
-    Some of the projects I worked on. They span university coursework,
-    internship work, hackathons, and personal projects.
-  </p>
+    <div class="hidden lg:block"></div>
+    <div class="lg:max-w-3xl">
+      <h1 class="text-5xl">Coding page</h1>
+      <p class="text-xl mt-2 mb-5">
+        <a href="/" class={link}>(&lt; back to home)</a>
+      </p>
 
-  <p class="text-xl">
-    I'm particularly drawn to <strong>full stack development</strong>, <strong>distributed systems</strong>, <strong>scalable
-    cloud-based backend infrastructure</strong>, and working across the stack with <strong>.NET/C#</strong> and <strong>Angular/TypeScript</strong>.
-  </p>
+      <h2 class="text-3xl">About</h2>
+      <p class="text-xl mb-3">
+        Some of the projects I worked on. They span university coursework,
+        internship work, hackathons, and personal projects.
+      </p>
+      <p class="text-xl mb-3">
+        I'm particularly drawn to <span class="font-medium"
+          >full stack development</span
+        >, <span class="font-medium">distributed systems</span>, <span
+          class="font-medium">scalable cloud-based backend infrastructure</span
+        >, and working across the stack with <span class="font-medium"
+          >.NET/C#</span
+        > and <span class="font-medium">Angular/TypeScript</span>.
+      </p>
+      <p class="text-xl mb-5">
+        I’m always looking to learn new things and improve my skills as an
+        engineer.
+      </p>
 
-  <p class="text-xl mb-10">
-    I’m always looking to learn new things and improve my skills as an engineer.
-  </p>
-  <ProjectsContent />
-  <p class="text-xl mt-15">
-    More on my <a
-      href="https://github.com/vndrija"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="underline decoration-1 decoration-black hover:decoration-2 text-black"
-      >github</a>
-  </p>
+      <h2 class="text-3xl">Projects</h2>
+      <ProjectsContent />
+
+      <p class="text-xl mt-5">
+        More on my <a
+          href="https://github.com/vndrija"
+          target="_blank"
+          rel="noopener noreferrer"
+          class={link}>github</a
+        >.
+      </p>
+    </div>
+    <div class="hidden lg:block"></div>
+  </div>
 </Layout>
