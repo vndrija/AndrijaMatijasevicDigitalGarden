@@ -3,6 +3,31 @@ import Layout from "../layouts/Layout.astro";
 import "../styles/global.css";
 import Carousel from "../components/Carousel.tsx";
 import { Icon } from "astro-icon/components";
+import { getImage } from "astro:assets";
+
+import working from "../assets/working.jpg";
+import running from "../assets/running2.JPG";
+import profile from "../assets/profile.jpg";
+import rtanj from "../assets/MeOnMountainRtanj.jpg";
+
+// Carousel photos. To add one: put the file in src/assets, import it above,
+// and add it here. Astro resizes and compresses it when the site is built.
+const photos = [
+  { image: working, alt: "working", description: "working hard or hardly working" },
+  { image: running, alt: "running", description: "running" },
+  { image: profile, alt: "Me", description: "me" },
+  { image: rtanj, alt: "Me on mountain Rtanj", description: "climbing mountains" },
+];
+
+const carouselImages = await Promise.all(
+  photos.map(async ({ image, alt, description }) => {
+    const optimized = await getImage({ src: image, width: 800, format: "webp" });
+    return { src: optimized.src, alt, description };
+  }),
+);
+
+const link =
+  "underline decoration-1 decoration-black hover:decoration-2 text-black";
 ---
 
 <Layout>
@@ -10,40 +35,21 @@ import { Icon } from "astro-icon/components";
     <h1 class="text-5xl">Hi! My name is Andrija :)</h1>
   </div>
 
-  <div class="flex flex-col gap-4 md:flex-row">
+  <div
+    class="flex flex-col gap-4 md:flex-row lg:grid lg:grid-cols-[minmax(18rem,1fr)_auto_minmax(0,1fr)] lg:gap-8"
+  >
     <div class="flex justify-center items-start">
       <Carousel
         client:load
-        images={[
-          {
-            src: "/working.jpg",
-            alt: "working",
-            description: "working hard or hardly working",
-          },
-          {
-            src: "/running2.JPG",
-            alt: "running",
-            description: "running",
-          },
-          {
-            src: "/profile.jpg",
-            alt: "Me",
-            description: "me",
-          },
-          {
-            src: "/MeOnMountainRtanj.jpg",
-            alt: "Me on mountain Rtanj",
-            description: "climbing mountains",
-          },
-        ]}
+        images={carouselImages}
       />
     </div>
-    <div>
+    <div class="lg:max-w-3xl">
       <div class="hidden md:block">
         <h1 class="mb-5 text-5xl">Hi! My name is Andrija :)</h1>
       </div>
       <h2 class="text-3xl">Work</h2>
-      <p class="mb-5 text-xl text-gray-600">
+      <p class="mb-5 text-xl">
         I work as a Full Stack Software Developer at <a
           href="https://www.traceone.com/"
           target="_blank"
@@ -53,29 +59,68 @@ import { Icon } from "astro-icon/components";
         >.
       </p>
       <h2 class="text-3xl">Education</h2>
-      <p class="mb-5 text-xl text-gray-600">
-        Finishing my Bachelor's degree in Software Engineering at the Faculty of
+      <p class="mb-5 text-xl">
+        I have a Bachelor's degree in Software Engineering from the Faculty of
         Technical Sciences in Novi Sad.
       </p>
-      <h2 class="text-3xl">
-        An unordered list of things I like/I'm interested in
-      </h2>
-      <ul class="list-disc list-inside ml-5 text-gray-600 mb-5 text-xl">
+      <h2 class="text-3xl">A list of stuff I'm interested in</h2>
+      <ul class="list-disc pl-6 space-y-3 mb-5 text-xl">
         <li>
-          <a
+          <span class="font-semibold">programming:</span> my main interests are
+          backend and infrastructure, but I'm really interested in everything. You can check out some of my <a
             href="/coding"
-            class="underline decoration-1 decoration-black hover:decoration-2 text-black"
-            >coding projects</a>
+            class={link}>projects</a>.
         </li>
-        <li>fitness</li>
-        <li>rock climbing</li>
-        <li>mountaineering and alpinism</li>
-        <li>photography</li>
         <li>
-          <a
-            href="/writing"
-            class="underline decorat`ion-1 decoration-black hover:decoration-2 text-black"
-            >writing</a>
+          <span class="font-semibold">brains and learning:</span> I'm really into
+          neuroplasticity, study tactics, how our brain works and how it can
+          change, productivity etc. After digging into some of these topics, I
+          got a 10 in mathematics, an exam I had failed more than 10 times
+          before, after studying for only 2 weeks.
+        </li>
+        <li>
+          <span class="font-semibold">sports:</span> I was always active growing up
+          and tried every sport you can imagine. I had a good kickboxing career
+          as a young kid, then started bodybuilding, which I really enjoy and
+          which changed my life completely. Recently I've been into running. I
+          ran my first backyard ultra and lasted 15 hours, 100.5 km, and ran my
+          first marathon in Málaga in 3:28:16. I don't know what's next for me
+          here, but currently I'm pursuing alpinism.
+        </li>
+        <li>
+          <span class="font-semibold">games:</span> my favorite game ever is
+          probably Fortnite. I'll argue it's one of the best games ever created
+          (while it was good). I played it all day for most of my high school
+          days and reached top 3 in solo wins in my country. I love everything
+          about it, some of my happiest days. I also love Devil May Cry 3 and
+          Spider-Man: Friend or Foe. Those are my first memories of gaming and
+          remind me of my childhood.
+        </li>
+        <li>
+          <span class="font-semibold">music:</span> I'm mostly into rap/hip hop,
+          and my favorite musician is LUCKI. I think he's one of the greatest
+          artists of all time. I listen to him every day, I love his lyrics,
+          beats and voice.
+        </li>
+        <li>
+          <span class="font-semibold">movies and tv:</span> my favorite movie is
+          probably Zodiac. Not really sure, but that's the answer I always give.
+          The cast is incredible and I love the story, for me a perfect movie.
+          My favorite TV show is The Wire, with Dark and The Shield close
+          behind. I've watched way more TV shows than movies, I just like them
+          more.
+        </li>
+        <li>
+          <span class="font-semibold">fashion:</span> I love fashion and clothing.
+          One of my goals in life is to have my own clothing brand.
+        </li>
+        <li>
+          I love reading blogs about stuff I'm interested in. And one of my
+          favorite <a
+            href="https://www.youtube.com/shorts/eSs2lDXfWSg"
+            target="_blank"
+            rel="noopener noreferrer"
+            class={link}>videos</a> of all time.
         </li>
       </ul>
       <h2 class="text-3xl">Socials</h2>
@@ -114,5 +159,7 @@ import { Icon } from "astro-icon/components";
         </a>
       </div>
     </div>
+    <!-- right column, kept empty to balance the layout on large screens -->
+    <div class="hidden lg:block"></div>
   </div>
 </Layout>

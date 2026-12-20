@@ -2,23 +2,30 @@
 export interface Project {
   title: string;
   url: string;
-  description: string;
+  description: string; // wrap text in **double asterisks** to make it semibold
   technologies: string;
 }
 
 export const projectData: Project[] = [
   {
+    title: "Jetbrillion - JetBrains Hackathon, 1st place",
+    url: "https://github.com/vukedd/jetbrillion",
+    description:
+      "A quiz game for the JetBrains job-fair booth. **Our team won 1st place** at the JetBrains BoothBait hackathon.",
+    technologies: "(Angular, TypeScript, Go, SQLite, Docker)",
+  },
+  {
     title: "eGovernment",
     url: "https://github.com/vndrija/eGovernment",
     description:
-      "A microservice system based on the eUprava portal, rated as the best project in the class by the professor.",
+      "A microservice system based on the eUprava portal, **rated as the best project in the class** by the professor.",
     technologies: "(C#/ASP.NET Core, Angular, EF Core, SQL Server, Docker)",
   },
   {
     title: "Canteen Reservation System - Hackathon Project",
     url: "https://github.com/vndrija/5danaUOblacima",
     description:
-      "A RESTful API for managing student canteen reservations, achieved the highest individual score in a team hackathon project.",
+      "A RESTful API for managing student canteen reservations, **achieved the highest individual score** in a team hackathon project.",
     technologies: "(C#/ASP.NET Core, EF Core)",
   },
   {

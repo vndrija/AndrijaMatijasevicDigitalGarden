@@ -136,7 +136,7 @@ export default function Carousel({
 
 
   return (
-    <div className="overflow-hidden relative w-full max-w-[90vw] md:max-w-none md:w-96 group mx-auto touch-pan-y">
+    <div className="overflow-hidden relative w-full max-w-[90vw] md:max-w-none md:w-96 lg:w-full lg:max-w-96 group mx-auto touch-pan-y">
       <div
         className="flex w-full"
         style={{
@@ -154,7 +154,7 @@ export default function Carousel({
       >
         {extendedImages.map((img, index) => (
           <div key={index} className="w-full flex-shrink-0 flex justify-center items-start select-none cursor-grab active:cursor-grabbing px-4">
-             <div className="relative flex flex-col items-center justify-center w-full h-full text-center text-small md:w-80 pointer-events-none"> 
+             <div className="relative flex flex-col items-center justify-center w-full h-full text-center text-small md:w-80 lg:w-full pointer-events-none"> 
                 <div className="relative flex items-center justify-center w-full max-w-[300px] overflow-visible"> {/* User requested wrapper kind of approach */}
                     <img src={img.src} alt={img.alt} className="mx-auto mb-2 max-w-full h-auto max-h-[70vh] object-contain rounded-md" />
                 </div>

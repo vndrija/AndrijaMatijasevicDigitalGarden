@@ -1,14 +1,45 @@
+---
+import { getImage } from "astro:assets";
+import iconPhoto from "../assets/MeOnMountainRtanj.jpg";
+
+// small square version of the photo for the browser tab icon
+const favicon = await getImage({ src: iconPhoto, width: 64, height: 64, fit: "cover", format: "png" });
+
+// link preview card (LinkedIn, WhatsApp, Discord, iMessage...): 1200x630 is the standard size
+const title = "Andrija Matijasevic";
+const description = "Andrija Matijasevic portfolio";
+const previewImage = await getImage({ src: iconPhoto, width: 1200, height: 630, fit: "cover", format: "jpg" });
+const previewImageUrl = new URL(previewImage.src, Astro.site ?? Astro.url).href;
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/jpeg" href="/MeOnMountainRtanj.jpg" />
+		<link rel="icon" type="image/png" href={favicon.src} />
 		<meta name="generator" content={Astro.generator} />
-		<title>Andrija Matijasevic</title>
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={pageUrl} />
+		<meta property="og:image" content={previewImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Andrija on mountain Rtanj" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap"
+			rel="stylesheet"
+		/>
 	</head>
 	<body>
-		<div class="mt-5 p-5">
+		<div class="mt-5 p-5 lg:px-16 xl:px-24">
 			<div class="text-left">
 				<slot />
 			</div>

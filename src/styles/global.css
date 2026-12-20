@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-    --font-sans: 'Times New Roman', 'sans-serif';
+    --font-sans: 'EB Garamond', serif;
+}
+
+@layer base {
+    /* a little space between link text and its underline */
+    a,
+    .underline {
+        text-underline-offset: 0.13em;
+    }
 }
